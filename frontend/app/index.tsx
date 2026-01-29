@@ -5,11 +5,11 @@ import {
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  TextInput,
   StatusBar,
   SafeAreaView,
 } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 // Mock email data
 const mockEmails = [
@@ -94,6 +94,8 @@ const mockEmails = [
 ];
 
 export default function Index() {
+  const router = useRouter();
+
   const renderEmailItem = ({ item }: { item: any }) => {
     const getAvatarColor = (sender: string) => {
       const colors = ['#F59E0B', '#8B5CF6', '#EF4444', '#10B981', '#3B82F6', '#EC4899'];
@@ -109,7 +111,11 @@ export default function Index() {
     };
 
     return (
-      <TouchableOpacity style={styles.emailItem}>
+      <TouchableOpacity 
+        style={styles.emailItem}
+        onPress={() => router.push(`/email/${item.id}`)}
+        activeOpacity={0.7}
+      >
         <View style={styles.emailContent}>
           <View
             style={[
