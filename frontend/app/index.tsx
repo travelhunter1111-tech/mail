@@ -8,7 +8,7 @@ import {
   StatusBar,
   SafeAreaView,
 } from 'react-native';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
 // Mock email data
@@ -23,6 +23,7 @@ const mockEmails = [
     isRead: false,
     isStarred: false,
     hasAttachment: false,
+    isImportant: false,
   },
   {
     id: '2',
@@ -34,6 +35,7 @@ const mockEmails = [
     isRead: false,
     isStarred: false,
     hasAttachment: false,
+    isImportant: false,
   },
   {
     id: '3',
@@ -45,6 +47,7 @@ const mockEmails = [
     isRead: false,
     isStarred: false,
     hasAttachment: false,
+    isImportant: false,
   },
   {
     id: '4',
@@ -56,6 +59,7 @@ const mockEmails = [
     isRead: false,
     isStarred: false,
     hasAttachment: false,
+    isImportant: false,
   },
   {
     id: '5',
@@ -67,6 +71,7 @@ const mockEmails = [
     isRead: false,
     isStarred: false,
     hasAttachment: false,
+    isImportant: false,
   },
   {
     id: '6',
@@ -79,6 +84,7 @@ const mockEmails = [
     isStarred: false,
     hasAttachment: true,
     attachments: ['BSE_Circu...', 'MCX_Circ'],
+    isImportant: false,
   },
   {
     id: '7',
@@ -90,6 +96,7 @@ const mockEmails = [
     isRead: false,
     isStarred: false,
     hasAttachment: false,
+    isImportant: false,
   },
 ];
 
@@ -98,21 +105,24 @@ export default function Index() {
 
   const renderEmailItem = ({ item }: { item: any }) => {
     const getAvatarColor = (sender: string) => {
-      const colors = ['#F59E0B', '#8B5CF6', '#EF4444', '#10B981', '#3B82F6', '#EC4899'];
+      const colors = ['#EA4335', '#FBBC04', '#34A853', '#4285F4', '#AB47BC', '#00ACC1'];
       const index = sender.charCodeAt(0) % colors.length;
       return colors[index];
     };
 
     const getInitial = (sender: string) => {
-      if (sender.includes('hirist.tech') || sender.includes('GOG')) {
-        return sender.substring(0, 3).toLowerCase();
+      if (sender.includes('hirist.tech')) {
+        return 'hir';
+      }
+      if (sender.includes('GOG')) {
+        return 'gog';
       }
       return sender.charAt(0).toUpperCase();
     };
 
     return (
       <TouchableOpacity 
-        style={styles.emailItem}
+        style={[styles.emailItem, !item.isRead && styles.emailItemUnread]}
         onPress={() => router.push(`/email/${item.id}`)}
         activeOpacity={0.7}
       >
@@ -124,9 +134,9 @@ export default function Index() {
             ]}
           >
             {item.sender === 'LinkedIn' ? (
-              <Ionicons name="logo-linkedin" size={24} color="#fff" />
-            ) : item.sender.includes('JM Financial') ? (
-              <MaterialCommunityIcons name="finance" size={20} color="#fff" />
+              <Ionicons name="logo-linkedin" size={22} color="#fff" />
+            ) : item.sender.includes('JM Financial') || item.sender.includes('Customer Support') ? (
+              <Text style={styles.avatarText}>C</Text>
             ) : (
               <Text style={styles.avatarText}>{getInitial(item.sender)}</Text>
             )}
@@ -134,18 +144,17 @@ export default function Index() {
 
           <View style={styles.emailDetails}>
             <View style={styles.emailHeader}>
-              <Text style={styles.senderName} numberOfLines={1}>
+              <Text style={[styles.senderName, !item.isRead && styles.senderNameUnread]} numberOfLines={1}>
                 {item.sender}
               </Text>
-              <View style={styles.timeContainer}>
-                <Text style={styles.time}>{item.time}</Text>
-                {!item.isRead && <View style={styles.unreadDot} />}
-              </View>
+              <Text style={styles.time}>{item.time}</Text>
             </View>
 
-            <Text style={styles.subject} numberOfLines={1}>
-              {item.subject}
-            </Text>
+            <View style={styles.subjectRow}>
+              <Text style={[styles.subject, !item.isRead && styles.subjectUnread]} numberOfLines={1}>
+                {item.subject}
+              </Text>
+            </View>
 
             {item.preview ? (
               <Text style={styles.preview} numberOfLines={1}>
@@ -155,14 +164,15 @@ export default function Index() {
 
             {item.hasAttachment && item.attachments && (
               <View style={styles.attachmentsContainer}>
+                <MaterialIcons name="attach-file" size={12} color="#5F6368" />
                 {item.attachments.map((att: string, index: number) => (
                   <View key={index} style={styles.attachmentChip}>
-                    <MaterialCommunityIcons name="file-pdf-box" size={14} color="#EF4444" />
+                    <MaterialCommunityIcons name="file-pdf-box" size={12} color="#D93025" />
                     <Text style={styles.attachmentText}>{att}</Text>
                   </View>
                 ))}
                 {item.attachments.length > 2 && (
-                  <Text style={styles.moreAttachments}>+2</Text>
+                  <Text style={styles.moreAttachments}>+{item.attachments.length - 2}</Text>
                 )}
               </View>
             )}
@@ -171,26 +181,28 @@ export default function Index() {
           <TouchableOpacity style={styles.starButton}>
             <Ionicons
               name={item.isStarred ? 'star' : 'star-outline'}
-              size={24}
-              color={item.isStarred ? '#FCD34D' : '#6B7280'}
+              size={20}
+              color={item.isStarred ? '#F9AB00' : '#5F6368'}
             />
           </TouchableOpacity>
         </View>
+        {!item.isRead && <View style={styles.unreadIndicator} />}
       </TouchableOpacity>
     );
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1F2937" />
+      <StatusBar barStyle="light-content" backgroundColor="#202124" />
       
       {/* Top Bar */}
       <View style={styles.topBar}>
         <TouchableOpacity style={styles.menuButton}>
-          <Ionicons name="menu" size={24} color="#E5E7EB" />
+          <Ionicons name="menu" size={24} color="#E8EAED" />
         </TouchableOpacity>
 
         <View style={styles.searchBar}>
+          <Ionicons name="search" size={20} color="#9AA0A6" style={styles.searchIcon} />
           <Text style={styles.searchPlaceholder}>Search in emails</Text>
         </View>
 
@@ -201,7 +213,7 @@ export default function Index() {
         </TouchableOpacity>
       </View>
 
-      {/* Inbox Label */}
+      {/* Inbox Header */}
       <View style={styles.inboxHeader}>
         <Text style={styles.inboxTitle}>Inbox</Text>
       </View>
@@ -225,14 +237,14 @@ export default function Index() {
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.bottomNavItem}>
           <View style={styles.badgeContainer}>
-            <Ionicons name="mail" size={24} color="#9CA3AF" />
+            <MaterialIcons name="mail-outline" size={24} color="#9AA0A6" />
             <View style={styles.badge}>
               <Text style={styles.badgeText}>99+</Text>
             </View>
           </View>
         </TouchableOpacity>
         <TouchableOpacity style={styles.bottomNavItem}>
-          <Ionicons name="videocam" size={24} color="#9CA3AF" />
+          <MaterialIcons name="videocam" size={24} color="#9AA0A6" />
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -242,28 +254,34 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#202124',
   },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: '#1F2937',
+    paddingVertical: 8,
+    backgroundColor: '#2D2E30',
+    elevation: 2,
   },
   menuButton: {
     padding: 8,
   },
   searchBar: {
     flex: 1,
-    backgroundColor: '#374151',
-    borderRadius: 24,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#3C4043',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     marginHorizontal: 12,
   },
+  searchIcon: {
+    marginRight: 8,
+  },
   searchPlaceholder: {
-    color: '#9CA3AF',
+    color: '#9AA0A6',
     fontSize: 16,
   },
   profileButton: {
@@ -273,34 +291,39 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#EA4335',
     justifyContent: 'center',
     alignItems: 'center',
   },
   profileText: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 15,
+    fontWeight: '500',
   },
   inboxHeader: {
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: '#111827',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    backgroundColor: '#202124',
   },
   inboxTitle: {
-    color: '#E5E7EB',
-    fontSize: 20,
-    fontWeight: '500',
+    color: '#E8EAED',
+    fontSize: 22,
+    fontWeight: '400',
+    letterSpacing: 0.25,
   },
   listContent: {
     paddingBottom: 100,
   },
   emailItem: {
-    backgroundColor: '#1F2937',
-    marginHorizontal: 8,
-    marginVertical: 4,
-    borderRadius: 8,
-    padding: 12,
+    backgroundColor: '#2D2E30',
+    marginHorizontal: 0,
+    marginBottom: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    position: 'relative',
+  },
+  emailItemUnread: {
+    backgroundColor: '#28292C',
   },
   emailContent: {
     flexDirection: 'row',
@@ -312,101 +335,112 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: 16,
   },
   avatarText: {
     color: '#fff',
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 16,
+    fontWeight: '500',
   },
   emailDetails: {
     flex: 1,
-    marginRight: 8,
+    marginRight: 12,
   },
   emailHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   senderName: {
-    color: '#E5E7EB',
-    fontSize: 16,
-    fontWeight: '600',
+    color: '#E8EAED',
+    fontSize: 14,
+    fontWeight: '400',
     flex: 1,
   },
-  timeContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  senderNameUnread: {
+    fontWeight: '500',
   },
   time: {
-    color: '#9CA3AF',
+    color: '#9AA0A6',
     fontSize: 12,
-    marginRight: 8,
+    marginLeft: 8,
   },
-  unreadDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#3B82F6',
+  subjectRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 2,
   },
   subject: {
-    color: '#E5E7EB',
+    color: '#9AA0A6',
     fontSize: 14,
+    fontWeight: '400',
+    flex: 1,
+  },
+  subjectUnread: {
+    color: '#E8EAED',
     fontWeight: '500',
-    marginBottom: 4,
   },
   preview: {
-    color: '#9CA3AF',
-    fontSize: 13,
-    marginBottom: 4,
+    color: '#9AA0A6',
+    fontSize: 14,
+    marginTop: 2,
   },
   attachmentsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: 6,
   },
   attachmentChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#374151',
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    marginRight: 8,
+    backgroundColor: '#3C4043',
+    borderRadius: 10,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    marginLeft: 6,
   },
   attachmentText: {
-    color: '#E5E7EB',
+    color: '#E8EAED',
     fontSize: 11,
-    marginLeft: 4,
+    marginLeft: 3,
   },
   moreAttachments: {
-    color: '#9CA3AF',
-    fontSize: 12,
+    color: '#9AA0A6',
+    fontSize: 11,
+    marginLeft: 6,
   },
   starButton: {
     padding: 4,
   },
+  unreadIndicator: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 3,
+    backgroundColor: '#1A73E8',
+  },
   composeButton: {
     position: 'absolute',
     bottom: 80,
-    right: 20,
-    backgroundColor: '#2563EB',
+    right: 16,
+    backgroundColor: '#C2E7FF',
     borderRadius: 16,
     paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingVertical: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    elevation: 4,
+    elevation: 6,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
   },
   composeText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
+    color: '#001D35',
+    fontSize: 15,
+    fontWeight: '500',
     marginLeft: 8,
   },
   bottomNav: {
@@ -417,13 +451,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#1F2937',
-    paddingVertical: 12,
+    backgroundColor: '#2D2E30',
+    paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: '#374151',
+    borderTopColor: '#3C4043',
   },
   bottomNavItem: {
-    padding: 8,
+    padding: 12,
   },
   badgeContainer: {
     position: 'relative',
@@ -431,18 +465,18 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     top: -4,
-    right: -8,
-    backgroundColor: '#DC2626',
-    borderRadius: 10,
-    minWidth: 28,
-    height: 16,
+    right: -6,
+    backgroundColor: '#D93025',
+    borderRadius: 9,
+    minWidth: 18,
+    height: 18,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 4,
   },
   badgeText: {
     color: '#fff',
-    fontSize: 10,
-    fontWeight: '700',
+    fontSize: 9,
+    fontWeight: '600',
   },
 });

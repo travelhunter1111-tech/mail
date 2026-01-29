@@ -8,7 +8,7 @@ import {
   StatusBar,
   SafeAreaView,
 } from 'react-native';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 // Mock email details data
@@ -249,7 +249,7 @@ export default function EmailDetail() {
   const [showFullHeader, setShowFullHeader] = useState(false);
 
   const getAvatarColor = (sender: string) => {
-    const colors = ['#F59E0B', '#8B5CF6', '#EF4444', '#10B981', '#3B82F6', '#EC4899'];
+    const colors = ['#EA4335', '#FBBC04', '#34A853', '#4285F4', '#AB47BC', '#00ACC1'];
     const index = sender.charCodeAt(0) % colors.length;
     return colors[index];
   };
@@ -260,26 +260,26 @@ export default function EmailDetail() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor="#1F2937" />
+      <StatusBar barStyle="light-content" backgroundColor="#2D2E30" />
 
       {/* Top Bar */}
       <View style={styles.topBar}>
         <TouchableOpacity style={styles.topBarButton} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color="#E5E7EB" />
+          <Ionicons name="arrow-back" size={24} color="#E8EAED" />
         </TouchableOpacity>
 
         <View style={styles.topBarActions}>
           <TouchableOpacity style={styles.topBarButton}>
-            <Ionicons name="archive-outline" size={22} color="#E5E7EB" />
+            <MaterialIcons name="archive" size={22} color="#E8EAED" />
           </TouchableOpacity>
           <TouchableOpacity style={styles.topBarButton}>
-            <Ionicons name="trash-outline" size={22} color="#E5E7EB" />
+            <MaterialIcons name="delete" size={22} color="#E8EAED" />
           </TouchableOpacity>
           <TouchableOpacity style={styles.topBarButton}>
-            <Ionicons name="mail-outline" size={22} color="#E5E7EB" />
+            <MaterialIcons name="mark-email-unread" size={22} color="#E8EAED" />
           </TouchableOpacity>
           <TouchableOpacity style={styles.topBarButton}>
-            <Ionicons name="ellipsis-vertical" size={22} color="#E5E7EB" />
+            <MaterialIcons name="more-vert" size={22} color="#E8EAED" />
           </TouchableOpacity>
         </View>
       </View>
@@ -292,8 +292,8 @@ export default function EmailDetail() {
             <TouchableOpacity onPress={() => setIsStarred(!isStarred)}>
               <Ionicons
                 name={isStarred ? 'star' : 'star-outline'}
-                size={24}
-                color={isStarred ? '#FCD34D' : '#9CA3AF'}
+                size={22}
+                color={isStarred ? '#F9AB00' : '#9AA0A6'}
               />
             </TouchableOpacity>
           </View>
@@ -326,8 +326,8 @@ export default function EmailDetail() {
                 <Text style={styles.toMeText}>to me</Text>
                 <Ionicons
                   name={showFullHeader ? 'chevron-up' : 'chevron-down'}
-                  size={16}
-                  color="#9CA3AF"
+                  size={14}
+                  color="#9AA0A6"
                 />
               </TouchableOpacity>
             </View>
@@ -337,7 +337,7 @@ export default function EmailDetail() {
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.moreButton}>
-              <Ionicons name="ellipsis-vertical" size={20} color="#9CA3AF" />
+              <MaterialIcons name="more-vert" size={20} color="#9AA0A6" />
             </TouchableOpacity>
           </View>
 
@@ -361,7 +361,7 @@ export default function EmailDetail() {
                 <Text style={styles.metadataValue}>{email.date}</Text>
               </View>
               <View style={styles.securityRow}>
-                <Ionicons name="lock-closed" size={14} color="#9CA3AF" />
+                <MaterialIcons name="lock" size={13} color="#9AA0A6" />
                 <Text style={styles.securityText}>Standard encryption (TLS).</Text>
               </View>
               <TouchableOpacity>
@@ -379,17 +379,17 @@ export default function EmailDetail() {
         {/* Action Buttons */}
         <View style={styles.actionButtons}>
           <TouchableOpacity style={styles.actionButton}>
-            <Ionicons name="arrow-undo" size={20} color="#1F2937" />
+            <MaterialIcons name="reply" size={20} color="#001D35" />
             <Text style={styles.actionButtonText}>Reply</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.actionButton}>
-            <Ionicons name="arrow-redo" size={20} color="#1F2937" />
+            <MaterialIcons name="forward" size={20} color="#001D35" />
             <Text style={styles.actionButtonText}>Forward</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.moreActionButton}>
-            <Ionicons name="ellipsis-horizontal-circle-outline" size={28} color="#9CA3AF" />
+            <MaterialIcons name="more-horiz" size={28} color="#9AA0A6" />
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -398,14 +398,14 @@ export default function EmailDetail() {
       <View style={styles.bottomNav}>
         <TouchableOpacity style={styles.bottomNavItem}>
           <View style={styles.badgeContainer}>
-            <Ionicons name="mail" size={24} color="#9CA3AF" />
+            <MaterialIcons name="mail-outline" size={24} color="#9AA0A6" />
             <View style={styles.badge}>
               <Text style={styles.badgeText}>99+</Text>
             </View>
           </View>
         </TouchableOpacity>
         <TouchableOpacity style={styles.bottomNavItem}>
-          <Ionicons name="videocam" size={24} color="#9CA3AF" />
+          <MaterialIcons name="videocam" size={24} color="#9AA0A6" />
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -415,18 +415,18 @@ export default function EmailDetail() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#111827',
+    backgroundColor: '#202124',
   },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     paddingVertical: 8,
-    backgroundColor: '#1F2937',
+    backgroundColor: '#2D2E30',
   },
   topBarButton: {
-    padding: 8,
+    padding: 12,
   },
   topBarActions: {
     flexDirection: 'row',
@@ -446,25 +446,26 @@ const styles = StyleSheet.create({
   },
   subject: {
     flex: 1,
-    color: '#E5E7EB',
-    fontSize: 20,
-    fontWeight: '500',
+    color: '#E8EAED',
+    fontSize: 22,
+    fontWeight: '400',
     marginRight: 12,
+    letterSpacing: 0.25,
   },
   inboxBadge: {
-    backgroundColor: '#3B82F6',
-    paddingHorizontal: 12,
+    backgroundColor: '#174EA6',
+    paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 12,
+    borderRadius: 4,
     alignSelf: 'flex-start',
   },
   inboxBadgeText: {
-    color: '#fff',
+    color: '#AECBFA',
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   senderCard: {
-    backgroundColor: '#1F2937',
+    backgroundColor: '#2D2E30',
     marginHorizontal: 16,
     marginBottom: 16,
     padding: 16,
@@ -484,8 +485,8 @@ const styles = StyleSheet.create({
   },
   senderAvatarText: {
     color: '#fff',
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 16,
+    fontWeight: '500',
   },
   senderInfo: {
     flex: 1,
@@ -494,15 +495,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 4,
+    marginBottom: 2,
   },
   senderName: {
-    color: '#E5E7EB',
-    fontSize: 16,
-    fontWeight: '600',
+    color: '#E8EAED',
+    fontSize: 14,
+    fontWeight: '500',
   },
   emailTime: {
-    color: '#9CA3AF',
+    color: '#9AA0A6',
     fontSize: 12,
   },
   toMeRow: {
@@ -510,39 +511,39 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   toMeText: {
-    color: '#9CA3AF',
-    fontSize: 13,
-    marginRight: 4,
+    color: '#9AA0A6',
+    fontSize: 12,
+    marginRight: 2,
   },
   unsubscribeButton: {
     marginLeft: 8,
   },
   unsubscribeText: {
-    color: '#8B5CF6',
+    color: '#8AB4F8',
     fontSize: 13,
     fontWeight: '500',
   },
   moreButton: {
     padding: 4,
-    marginLeft: 8,
+    marginLeft: 4,
   },
   emailMetadata: {
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: '#374151',
+    borderTopColor: '#3C4043',
   },
   metadataRow: {
     flexDirection: 'row',
     marginBottom: 8,
   },
   metadataLabel: {
-    color: '#9CA3AF',
+    color: '#9AA0A6',
     fontSize: 13,
     width: 70,
   },
   metadataValue: {
-    color: '#E5E7EB',
+    color: '#E8EAED',
     fontSize: 13,
     flex: 1,
   },
@@ -552,12 +553,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   securityText: {
-    color: '#9CA3AF',
+    color: '#9AA0A6',
     fontSize: 12,
-    marginLeft: 6,
+    marginLeft: 4,
   },
   securityLink: {
-    color: '#8B5CF6',
+    color: '#8AB4F8',
     fontSize: 12,
     marginTop: 4,
   },
@@ -567,9 +568,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   bodyText: {
-    color: '#E5E7EB',
-    fontSize: 15,
-    lineHeight: 24,
+    color: '#E8EAED',
+    fontSize: 14,
+    lineHeight: 20,
   },
   actionButtons: {
     flexDirection: 'row',
@@ -582,15 +583,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#C7D2FE',
-    paddingVertical: 12,
+    backgroundColor: '#C2E7FF',
+    paddingVertical: 10,
     borderRadius: 20,
     marginRight: 12,
   },
   actionButtonText: {
-    color: '#1F2937',
-    fontSize: 16,
-    fontWeight: '600',
+    color: '#001D35',
+    fontSize: 15,
+    fontWeight: '500',
     marginLeft: 8,
   },
   moreActionButton: {
@@ -604,13 +605,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#1F2937',
-    paddingVertical: 12,
+    backgroundColor: '#2D2E30',
+    paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: '#374151',
+    borderTopColor: '#3C4043',
   },
   bottomNavItem: {
-    padding: 8,
+    padding: 12,
   },
   badgeContainer: {
     position: 'relative',
@@ -618,18 +619,18 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     top: -4,
-    right: -8,
-    backgroundColor: '#DC2626',
-    borderRadius: 10,
-    minWidth: 28,
-    height: 16,
+    right: -6,
+    backgroundColor: '#D93025',
+    borderRadius: 9,
+    minWidth: 18,
+    height: 18,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 4,
   },
   badgeText: {
     color: '#fff',
-    fontSize: 10,
-    fontWeight: '700',
+    fontSize: 9,
+    fontWeight: '600',
   },
 });
